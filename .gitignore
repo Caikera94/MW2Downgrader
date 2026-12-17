@@ -1,0 +1,11 @@
+# Gerados pela compilação
+build/
+dist/
+*.spec
+__pycache__/
+
+# Baixado pelo compilar.bat (vai dentro do .exe, não no repositório)
+DepotDownloader.exe
+
+# Pasta temporária do download
+_mw2_downgrade_staging/
