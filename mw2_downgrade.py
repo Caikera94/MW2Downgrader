@@ -27,8 +27,18 @@ import winreg
 
 # ── Versão ───────────────────────────────────────────────────────────────────
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 AUTHOR  = "Caikera"
+
+# ── Saída em UTF-8 ───────────────────────────────────────────────────────────
+# Garante que acentos, a moldura do banner e o QR code saiam certos mesmo
+# quando o Python usa a codificação antiga do Windows (cp1252), por exemplo
+# com a saída redirecionada para um arquivo ou outro programa.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 # ── Cores ANSI (Terminal do Windows 10+) ─────────────────────────────────────
 
